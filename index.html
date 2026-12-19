@@ -1,115 +1,188 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | LDVTS-SSLG</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="css/main.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Under construction · LDVTS Supreme Secondary Learner Government</title>
+  <meta name="description" content="The LDVTS Supreme Secondary Learner Government website is being rebuilt to be clearer and more transparent. We will be back soon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!--
+    One file, no other files needed.
+    To use it: upload it as the site's index.html while the overhaul is being transferred,
+    then put the real index.html back. If assets/logo-sslg.png exists it is shown; if not, it is skipped.
+  -->
+  <style>
+    :root {
+      --ink: #06265f;
+      --blue: #003c96;
+      --blue-deep: #002d73;
+      --sky: #2d9ce0;
+      --night: #020f2b;
+      --white: #fff;
+      --font: 'Gotham', 'Gotham SSm', 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+      --gutter: clamp(1.25rem, 5.6vw, 4.8rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font);
+      letter-spacing: -0.025em;
+      line-height: 1.5;
+      color: var(--white);
+      background: var(--night);
+    }
+    h1, h2, p, ul, ol { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+
+    /* ---- brand bar (same look as the site header) ---- */
+    .brand-bar { background: var(--white); }
+    .brand-bar__inner { display: flex; align-items: center; gap: .75rem; width: min(1366px, 100% - 2 * var(--gutter)); margin-inline: auto; padding-block: .9rem; }
+    .brand__logo { width: 3rem; height: 3rem; object-fit: contain; flex: none; }
+    .brand__text { display: grid; line-height: 1; min-width: 0; }
+    .brand__school { font-size: clamp(.58rem, 2.6vw, .82rem); font-weight: 800; text-transform: uppercase; color: var(--sky); }
+    .brand__name {
+      margin-top: .12rem;
+      font-size: clamp(.86rem, 4.3vw, 1.5rem); font-weight: 900; text-transform: uppercase;
+      background: linear-gradient(90deg, #0b3f9e 10%, var(--sky) 75%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* ---- construction ribbon, in brand blue ---- */
+    .ribbon {
+      height: .8rem;
+      background: repeating-linear-gradient(-45deg, var(--blue) 0 18px, var(--white) 18px 36px);
+      background-size: 51px 100%;
+      animation: slide 2.4s linear infinite;
+    }
+    @keyframes slide { to { background-position: 51px 0; } }
+
+    /* ---- hero ---- */
+    .hero {
+      position: relative;
+      flex: 1;
+      display: grid;
+      align-items: center;
+      padding: clamp(2.2rem, 6vw, 4.5rem) var(--gutter);
+      overflow: hidden;
+      background:
+        radial-gradient(60rem 30rem at 85% -10%, rgba(45, 156, 224, .35), transparent 60%),
+        radial-gradient(40rem 26rem at -5% 110%, rgba(0, 60, 150, .6), transparent 60%),
+        linear-gradient(160deg, var(--ink), var(--night));
+    }
+    .hero__inner { position: relative; z-index: 1; display: grid; gap: clamp(1.8rem, 4vw, 3rem); width: min(1100px, 100%); margin-inline: auto; }
+
+    .badge { display: inline-flex; align-items: center; gap: .6rem; justify-self: start; padding: .4rem .8rem; background: rgba(255, 255, 255, .1); font-size: .72rem; font-weight: 800; text-transform: uppercase; }
+    .badge__dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--sky); animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.7); opacity: .4; } }
+
+    .title { margin-top: 1rem; font-size: clamp(2.2rem, 8.5vw, 4.6rem); font-weight: 900; line-height: .95; text-wrap: balance; }
+    .title em { font-style: italic; color: var(--sky); }
+    .lede { max-width: 38rem; margin-top: 1.2rem; font-size: clamp(.95rem, 3.4vw, 1.1rem); font-weight: 500; color: #d3def2; }
+
+    /* ---- the hint: Project GLASS ---- */
+    .glass {
+      display: grid; gap: 1.2rem;
+      padding: clamp(1.1rem, 3vw, 1.8rem);
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .16);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    }
+    .glass__label { font-size: .78rem; font-weight: 800; text-transform: uppercase; color: #b9c9e6; }
+    .letters { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.4rem, 1.5vw, .8rem); }
+    .letter { display: grid; justify-items: start; gap: .5rem; padding: clamp(.6rem, 2vw, 1rem); background: rgba(255, 255, 255, .06); animation: lit 7.5s ease-in-out infinite; animation-delay: calc(var(--i) * .7s); }
+    .letter b { font-size: clamp(1.6rem, 6vw, 3rem); font-weight: 900; line-height: 1; color: var(--sky); }
+    .letter span { font-size: clamp(.5rem, 1.9vw, .82rem); font-weight: 700; text-transform: uppercase; overflow-wrap: anywhere; }
+    @keyframes lit {
+      0%, 55%, 100% { background: rgba(255, 255, 255, .06); transform: none; }
+      10%, 30% { background: rgba(45, 156, 224, .4); transform: translateY(-4px); }
+    }
+    .glass__text { max-width: 44rem; font-size: clamp(.88rem, 3vw, 1rem); color: #d3def2; }
+    .glass__text strong { color: var(--white); }
+
+    /* ---- what is coming ---- */
+    .soon { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .soon li { padding: .55rem .9rem; border: 2px solid rgba(255, 255, 255, .4); font-size: .76rem; font-weight: 800; text-transform: uppercase; }
+
+    .contact { font-size: .9rem; color: #d3def2; }
+    .contact a { font-weight: 800; color: var(--white); text-decoration: underline; text-decoration-color: var(--sky); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+    .contact a:hover { color: var(--sky); }
+
+    /* ---- footer (same as the site) ---- */
+    .footer { background: #010a1f; border-top: 1px solid rgba(255, 255, 255, .08); }
+    .footer__inner { display: grid; gap: .6rem; width: min(1366px, 100% - 2 * var(--gutter)); margin-inline: auto; padding-block: 1.6rem; font-size: .72rem; color: #b9c9e6; }
+    .footer__name { font-size: .95rem; font-weight: 900; text-transform: uppercase; color: var(--white); }
+
+    @media (min-width: 900px) {
+      .brand__logo { width: 3.9rem; height: 3.9rem; }
+      .brand-bar__inner { padding-block: 1rem; }
+      .footer__inner { grid-template-columns: 1fr auto; align-items: center; }
+      .footer__credit { text-align: right; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ribbon, .badge__dot, .letter { animation: none; }
+      .letter { background: rgba(45, 156, 224, .25); }
+    }
+  </style>
 </head>
 
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-    <header class="border-b border-slate-100 sticky top-0 z-50 bg-white">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a id="logo-link" href="#" class="flex items-center">
-                <img id="header-logo" src="assets/sslg.png" class="h-8" alt="">
-            </a>
-            <nav id="nav-links" class="hidden md:flex items-center space-x-6 text-xs font-bold uppercase text-slate-500"></nav>
-            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-600"><i data-lucide="menu"></i></button>
-        </div>
-        <div id="mobile-menu" class="mobile-menu md:hidden border-t border-slate-100 bg-white px-4 text-xs font-bold uppercase text-slate-500 flex flex-col">
-</div>
-    </header>
-    
-    <main class="flex-grow">
-        <section class="relative bg-blue-900 px-4 py-24 text-white overflow-hidden">
-            <div class="absolute inset-0 bg-[url('https://upload.wikimedia.org/wikipedia/commons/archive/8/8d/20240806093732%21Lydia_D_Villangca_Trade_School1.jpg')] bg-cover bg-center opacity-10"></div>
-            <div class="relative max-w-6xl mx-auto animate-in z-10">
-                <h1 class="text-5xl font-black tracking-tight mb-4">Built <i>by</i> Lydians, <i>for</i> Lydians.</h1>
-                <p class="text-blue-100 max-w-2xl text-lg">Explore the official platform of the Supreme Secondary Learner Government, your central hub for campus policies, student initiatives, and real-time school updates.</p>
-            </div>
-        </section>
-        
-        <div class="max-w-6xl mx-auto px-4 -mt-16 pb-20 space-y-20">
-            <section class="animate-in bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
-                <h2 class="text-xs font-black mb-8 uppercase tracking-widest text-slate-300 text-center">By the Numbers</h2>
-                <div id="metrics-container" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
-            </section>
+<body>
 
-            <section class="animate-in">
-                <h2 class="text-2xl font-bold mb-8">Latest Updates</h2>
-                <div id="news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
-            </section>
+  <header class="brand-bar">
+    <div class="brand-bar__inner">
+      <img class="brand__logo" src="assets/logo-sslg.png" alt="" onerror="this.remove()">
+      <div class="brand__text">
+        <span class="brand__school">Lydia D. Villangca Trade School</span>
+        <span class="brand__name">Supreme Secondary Learner Government</span>
+      </div>
+    </div>
+  </header>
+  <div class="ribbon" aria-hidden="true"></div>
 
-            <section class="animate-in bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
-                <div class="mb-8">
-                    <i data-lucide="users" class="text-blue-600 mb-4 w-8 h-8"></i>
-                    <h2 class="text-xl font-bold mb-2">Meet the Officers</h2>
-                    <p class="text-slate-500 text-sm">Get to know the dedicated representatives leading our student body.</p>
-                </div>
-                <div id="president-spotlight" class="hidden bg-blue-600 text-white p-6 rounded-2xl flex items-center gap-6 shadow-md mb-6">
-                    <div id="pres-img" class="w-16 h-16 rounded-xl bg-white/20 flex items-center justify-center font-bold text-xl overflow-hidden"></div>
-                    <div><h4 class="font-bold text-lg" id="pres-name"></h4><p class="text-blue-100 text-sm">SSLG President</p></div>
-                </div>
-                <div id="officers-roster-stack" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"></div>
-                <a id="btn-roster" href="#" class="inline-block px-6 py-3 bg-slate-900 text-white rounded-xl font-bold text-sm hover:bg-blue-600 transition-all">View Full Roster</a>
-            </section>
+  <main class="hero">
+    <div class="hero__inner">
 
-            <section class="animate-in w-full overflow-hidden">
-                <h2 class="text-2xl font-bold mb-2">SSLG in Action</h2>
-                <p class="text-slate-500 mb-8 text-sm">A visual timeline of our initiatives and student-led community projects.</p>
-                <div class="relative w-full overflow-hidden">
-                    <div id="action-carousel" class="flex gap-4 animate-scroll w-max"></div>
-                </div>
-            </section>
+      <div>
+        <span class="badge"><span class="badge__dot" aria-hidden="true"></span>Under construction</span>
+        <h1 class="title">Built by Lydians.<br>Now <em>rebuilt</em> for you.</h1>
+        <p class="lede">Our website is getting a complete makeover. We are making our student government easier to see, easier to reach, and open to every Lydian. Thank you for your patience. We will be back very soon.</p>
+      </div>
 
-            <section class="grid grid-cols-1 md:grid-cols-4 gap-6 animate-in">
-                <a id="btn-clubs" href="#" class="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all">
-                    <i data-lucide="shield" class="mb-4 w-8 h-8 text-blue-600"></i>
-                    <h2 class="font-bold text-lg mb-1">Clubs</h2>
-                    <p class="text-xs text-slate-500 mb-4">Explore our diverse range of student-led organizations.</p>
-                    <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">View All Clubs →</span>
-                </a>
-                <a id="btn-docs" href="#" class="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all">
-                    <i data-lucide="file-text" class="mb-4 w-8 h-8 text-blue-600"></i>
-                    <h2 class="font-bold text-lg mb-1">Documents</h2>
-                    <p class="text-xs text-slate-500 mb-4">Access official bylaws, gazettes, and project records.</p>
-                    <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">View Files →</span>
-                </a>
-                <a id="btn-feedback" href="#" class="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all">
-                    <i data-lucide="message-square" class="mb-4 w-8 h-8 text-blue-600"></i>
-                    <h2 class="font-bold text-lg mb-1">Feedback</h2>
-                    <p class="text-xs text-slate-500 mb-4">Your voice matters. Share your thoughts with us.</p>
-                    <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Submit Form →</span>
-                </a>
-                <a id="btn-about" href="#" class="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all">
-                    <i data-lucide="info" class="mb-4 w-8 h-8 text-blue-600"></i>
-                    <h2 class="font-bold text-lg mb-1">About Us</h2>
-                    <p class="text-xs text-slate-500 mb-4">Our mission and vision for the student body.</p>
-                    <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Learn More →</span>
-                </a>
-            </section>
-        </div>
-    </main>
+      <section class="glass" aria-labelledby="glass-label">
+        <h2 class="glass__label" id="glass-label">A hint of what is coming</h2>
+        <ol class="letters" aria-label="GLASS stands for Governance, Leadership, Accountability, Student, Services">
+          <li class="letter" style="--i:0"><b>G</b><span>Governance</span></li>
+          <li class="letter" style="--i:1"><b>L</b><span>Leadership</span></li>
+          <li class="letter" style="--i:2"><b>A</b><span>Accountability</span></li>
+          <li class="letter" style="--i:3"><b>S</b><span>Student</span></li>
+          <li class="letter" style="--i:4"><b>S</b><span>Services</span></li>
+        </ol>
+        <p class="glass__text"><strong>Project GLASS</strong> is our transparency initiative: one open place for public documents, officer profiles, committees, news and your feedback, so every decision can be seen by the people it serves.</p>
+      </section>
 
-    <footer class="bg-white border-t border-slate-100 py-16">
-    <div class="max-w-6xl mx-auto px-4">
-        <h3 class="font-black text-lg mb-4">
-            A Window into Student Leadership
-        </h3>
-        <p class="text-slate-500 text-sm leading-relaxed max-w-lg">
-            Serving the Lydian community through transparent leadership, student empowerment, and accessible public records. Hosted on the Project GLASS infrastructure.
-        </p>
-        <div class="mt-12 pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
-            <p>
-                © 2026 LDVTS Supreme Secondary Learner Government.
-                All Rights Reserved.
-            </p>
-        </div>
-</footer>
+      <p class="contact">Need to reach us in the meantime? Email <a href="mailto:ldvtsslg@gmail.com">ldvtsslg@gmail.com</a> or message us on Facebook at @ldvtsslg.</p>
 
-    <script src="script/main.js"></script>
-<script src="script/home.js"></script>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__name">Supreme Secondary Learner Government</p>
+        <p>Serving Lydians through an empowered, accountable, and transparent leadership.</p>
+      </div>
+      <p class="footer__credit">Developed jointly by the Secretariat-Communications Committee<br>LDVTS-SSLG. All rights reserved.</p>
+    </div>
+  </footer>
+
 </body>
 </html>
